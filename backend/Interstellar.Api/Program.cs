@@ -60,21 +60,21 @@ app.MapGet("/health", () => Results.Ok(new
 // The launcher must use HTTPS when connecting to a deployed instance.
 app.MapGroup("/auth").MapIdentityApi<AppUser>();
 
-app.MapGet("/api/profile", (AppUser user) => Results.Ok(new
+app.MapGet("/api/profile", async (HttpContext context, UserManager<AppUser> userManager) =>
 {
-    id = user.Id,
-    email = user.Email,
-    displayName = user.DisplayName,
-    createdAtUtc = user.CreatedAtUtc
-}))
-.RequireAuthorization()
-.AddEndpointFilter(async (context, next) =>
-{
-    var userManager = context.HttpContext.RequestServices.GetRequiredService<UserManager<AppUser>>();
-    var principal = context.HttpContext.User;
-    var user = await userManager.GetUserAsync(principal);
-    return user is null ? Results.Unauthorized() : await next(context);
-});
+    var user = await userManager.GetUserAsync(context.User);
+    if (user is null)
+        return Results.Unauthorized();
+
+    return Results.Ok(new
+    {
+        id = user.Id,
+        email = user.Email,
+        displayName = user.DisplayName,
+        createdAtUtc = user.CreatedAtUtc
+    });
+})
+.RequireAuthorization();
 
 app.MapGet("/api/seasons", () => Results.Ok(new[]
 {
