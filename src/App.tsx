@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, ArrowDownToLine, Bell, ChevronDown, CircleHelp, Compass, Gamepad2, Globe2, Home, Library, Menu, Play, ShieldCheck, Sparkles, Users, X } from "lucide-react";
+import { Bell, ChevronDown, CircleHelp, Home, Library, Menu, Play, ShieldCheck, Users, X } from "lucide-react";
 
 type Page = "Overview" | "Library" | "News" | "Community";
 const seasons = [
