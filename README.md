@@ -1,64 +1,78 @@
 # INTERSTELLAR
 
-**A Chapter One preservation project.** An independent community project exploring authorised ways to revisit the original Fortnite Chapter One era.
+An independent community project exploring preservation of the Fortnite Chapter 1 era through authorised experiences.
 
-> This repository is an early development foundation. It does not contain Fortnite game files, proprietary assets, authentication bypasses, matchmaking emulation, or custom game servers.
+> INTERSTELLAR is not affiliated with, endorsed by, or sponsored by Epic Games. Fortnite is a trademark of Epic Games, Inc.
 
-## Current build
+## Current status
 
-The first desktop-launcher foundation includes:
+**Early development — desktop client foundation (0.1.0).**
 
-- React + TypeScript interface
-- Tauri 2 desktop wrapper for Windows
-- Overview dashboard and Chapter One season archive
-- Development log and community placeholder
-- Explicit project-status messaging and disabled gameplay actions until an authorised integration exists
+The repository currently contains a Tauri 2 + React + TypeScript desktop interface with an archive/library, project information and community-facing screens.
+
+### Important
+
+This client does not currently launch Fortnite or connect to legacy game servers. It does not include Fortnite game files, proprietary assets, credentials, authentication workarounds or anti-cheat bypasses. A season shown in the library is an archive entry, not a playable build.
+
+Any future game integration depends on a legitimate, authorised source and all permissions required for its use. The project will not distribute Epic-owned game content or circumvent Epic services.
+
+## Tech stack
+
+- Tauri 2 — Windows desktop shell
+- React 18 + TypeScript — user interface
+- Vite — development server and frontend build
+- Lucide React — interface icons
+- Rust — native desktop host
 
 ## Requirements
 
-- Node.js 20+
+- Windows 10 or 11
+- Node.js 20 or newer and npm
 - Rust stable toolchain
-- Windows 10/11 with Microsoft C++ Build Tools and WebView2 (for Windows desktop builds)
+- Microsoft C++ Build Tools
+- Microsoft Edge WebView2 Runtime
 
-## Run the interface
+## Run the frontend
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build the Windows desktop app
+Open the local Vite address printed in the terminal.
 
-Install the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/), then run:
+## Run the desktop application
 
 ```bash
 npm install
 npm run tauri dev
 ```
 
-Create an installer:
+## Build Windows installers
 
 ```bash
+npm install
 npm run tauri build
 ```
 
-The installer output is generated under `src-tauri/target/release/bundle/`.
-
-## Project boundaries
-
-INTERSTELLAR does not distribute or modify Fortnite clients, use leaked builds, bypass Epic authentication or anti-cheat, or impersonate Epic services. Any future game integration must use a route explicitly authorised by the relevant rights holders and platform rules.
-
-The season archive is a historical reference interface, not a claim that legacy builds are available to download or play.
+The NSIS/MSI bundles are produced under `src-tauri/target/release/bundle/`.
 
 ## Roadmap
 
-- [x] Initial launcher interface
-- [x] Season archive foundation
-- [x] Tauri desktop wrapper
-- [ ] Real project news and community links
-- [ ] Secure account system (only if genuinely needed)
-- [ ] Authorised gameplay integration, if permission and a supported route become available
+- [x] Initial Tauri + React desktop project
+- [x] Chapter 1 season archive interface
+- [x] Overview and project-status messaging
+- [ ] Finish archive timeline and season detail content
+- [ ] Local preferences and configuration
+- [ ] Project news and community links
+- [ ] Release metadata and safe update workflow
+- [ ] Research official permissions and supported game access
+- [ ] Implement only authorised and technically supported integrations
 
-## Disclaimer
+## Contributing
 
-INTERSTELLAR is an independent project and is not affiliated with, endorsed by, or sponsored by Epic Games. Fortnite is a trademark of Epic Games, Inc.
+Issues and pull requests are welcome. Please do not submit leaked game files, proprietary Fortnite assets, credentials, authentication bypasses or anti-cheat circumvention.
+
+## License
+
+No open-source license has been added yet. Unless a license is added, all rights are reserved by the repository owner.
