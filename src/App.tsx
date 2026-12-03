@@ -8,7 +8,11 @@ const seasons = [
   { id: "s3", name: "Season 3", range: "February — April 2018", tag: "METEORS", tone: "three", status: "Archive entry" },
   { id: "s4", name: "Season 4", range: "May — July 2018", tag: "VISITORS", tone: "four", status: "Archive entry" },
   { id: "s5", name: "Season 5", range: "July — September 2018", tag: "WORLDS COLLIDE", tone: "five", status: "Archive entry" },
-  { id: "s6", name: "Season 6", range: "September — December 2018", tag: "DARKNESS RISES", tone: "six", status: "Archive entry" }
+  { id: "s6", name: "Season 6", range: "September — December 2018", tag: "DARKNESS RISES", tone: "six", status: "Archive entry" },
+  { id: "s7", name: "Season 7", range: "December 2018 — February 2019", tag: "YOU BETTER WATCH OUT", tone: "seven", status: "Archive entry" },
+  { id: "s8", name: "Season 8", range: "February — May 2019", tag: "X MARKS THE SPOT", tone: "eight", status: "Archive entry" },
+  { id: "s9", name: "Season 9", range: "May — August 2019", tag: "THE FUTURE IS HERE", tone: "nine", status: "Archive entry" },
+  { id: "sx", name: "Season X", range: "August — October 2019", tag: "OUT OF TIME", tone: "ten", status: "Archive entry" }
 ];
 const nav: { label: Page; icon: typeof Home }[] = [{ label: "Overview", icon: Home }, { label: "Library", icon: Library }, { label: "News", icon: Bell }, { label: "Community", icon: Users }];
 
